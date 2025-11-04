@@ -29,7 +29,6 @@ Map<String, dynamic> user = {
 // No type safety — this can fail at runtime
 print(user["name"]);
 ✅ Example Using Model (Recommended)
-dart
 نسخ الكود
 class User {
   final String name;
@@ -60,8 +59,7 @@ void main() {
 }
 🚀 Recommended Enhancements
 ✅ Add copyWith
-dart
-نسخ الكود
+
 User copyWith({String? name, int? age}) {
   return User(
     name: name ?? this.name,
@@ -69,8 +67,7 @@ User copyWith({String? name, int? age}) {
   );
 }
 ✅ Add Equatable (for comparing objects easily)
-dart
-نسخ الكود
+
 import 'package:equatable/equatable.dart';
 
 class User extends Equatable {
@@ -83,8 +80,7 @@ class User extends Equatable {
   List<Object?> get props => [name, age];
 }
 🔥 Using Freezed (Best Practice)
-dart
-نسخ الكود
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'user.freezed.dart';
@@ -113,7 +109,7 @@ Immutability
 
 📂 Folder Structure Example
 markdown
-نسخ الكود
+
 lib/
  └── models/
      └── user.dart
@@ -139,7 +135,7 @@ Map<String, dynamic>
 تتعامل مع كلاس مخصص يمثل البيانات مثل:
 
 dart
-نسخ الكود
+
 User user = User.fromJson(jsonData);
 🧠 الغرض من كل ملف داخل المشروع
 الملف الغرض منه
@@ -175,14 +171,15 @@ Repository Pattern
 🧩 مثال سريع لتوضيح الفرق
 ❌ بدون Model (خطر + غير منظم)
 dart
-نسخ الكود
+
 print(data["name"]); // لو فيه typo أو null → كراش
 ✅ مع Model (آمن + نظيف)
 dart
-نسخ الكود
+
 print(user.name); // مضمونة لأنها String مع Type Safety
 📌 الخلاصة
 ✅ التوقف عن استخدام Maps مباشرة
 ✅ استبدالها بـ Models منظمة ومحكومة بالأنواع
 ✅ فصل الـ API عن الـ UI
 ✅ كود نظيف، قابل للتوسّع، احترافي
+
